@@ -17,13 +17,21 @@ the two cards on the right are files the app exported, from photos taken on a so
 - export: full resolution jpeg at quality 100, or a social media version with the long side capped at 2560 px. the exported file carries no exif, so a location never leaves with it.
 - gallery of saved works.
 
-## requirements
+## install
 
-android 8.0 or newer.
+android 8.0 or newer. download `framed-1.7.apk` from the [latest release](https://github.com/waydef/framed/releases/latest) and open it on the phone, android asks once to allow installs from the browser.
+
+the apk is signed. the sha-256 of the certificate, for `apksigner verify --print-certs`:
+
+```
+58cedae071a393a8864c05fed38b8668d5de4c72187c71c7e398c5397768d90e
+```
+
+a build you made yourself has another signature, so android wants it removed before the release goes in.
 
 ## building
 
-kotlin and jetpack compose. needs jdk 21 and android sdk 36. there is no ready apk yet, the build puts one into `app/build/outputs/apk/debug/`.
+kotlin and jetpack compose. needs jdk 21 and android sdk 36. the apk lands in `app/build/outputs/apk/debug/`. github runs the unit tests and this build on every push.
 
 ```sh
 git clone https://github.com/waydef/framed.git
@@ -33,4 +41,4 @@ cd framed
 
 ## кратко на русском
 
-приложение для android: вставляет фото в рамку и подписывает камеру, логотип бренда и экспозицию из exif, по желанию ещё объектив и дату. один стиль можно применить сразу к нескольким снимкам. сохраняет в полном разрешении или в версии для соцсетей. доступа в интернет у приложения нет, фото остаются на телефоне. готового apk пока нет, только сборка из исходников.
+приложение для android: вставляет фото в рамку и подписывает камеру, логотип бренда и экспозицию из exif, по желанию ещё объектив и дату. один стиль можно применить сразу к нескольким снимкам. сохраняет в полном разрешении или в версии для соцсетей. доступа в интернет у приложения нет, фото остаются на телефоне. готовый apk лежит в [релизах](https://github.com/waydef/framed/releases/latest).
